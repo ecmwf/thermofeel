@@ -115,3 +115,27 @@ available as a fallback (`--source meteostat`).
 `thermofeel-earthkit-demo.ipynb` ties it together: fetch open data with
 earthkit-data, compute indices with thermofeel, and plot them on maps with
 earthkit-plots (plus an optional station overlay from the METAR feed).
+
+## One index per notebook
+
+Short notebooks that each calculate one index for the whole globe and draw one
+map, with one plain-language note above each step. They read a free public copy
+of ERA5 (no account needed) at every other grid point. The heat notebooks use
+July 22, 2024; the wind chill notebook uses January 30, 2019.
+
+| Notebook | Index |
+| --- | --- |
+| `hottest-day-utci.ipynb` | Universal Thermal Climate Index |
+| `hottest-day-wbgt.ipynb` | Wet Bulb Globe Temperature (Liljegren) |
+| `hottest-day-heat-force.ipynb` | Heat force |
+| `hottest-day-heat-index.ipynb` | Heat index |
+| `hottest-day-humidex.ipynb` | Humidex |
+| `hottest-day-net.ipynb` | Normal Effective Temperature |
+| `hottest-day-apparent-temperature.ipynb` | Apparent temperature |
+| `hottest-day-discomfort-index.ipynb` | Discomfort index |
+| `hottest-day-relative-strain.ipynb` | Relative strain index |
+| `hottest-day-summer-simmer.ipynb` | Summer simmer index |
+| `cold-day-wind-chill.ipynb` | Wind chill |
+
+The UTCI, WBGT and heat force notebooks take about five minutes or less; the
+others take under a minute. The longer ones use a little over 2 GB of memory.
