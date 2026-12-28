@@ -49,6 +49,7 @@ import math
 import numpy as np
 from numpy.typing import ArrayLike
 
+from ._types import as_operand as _as_operand
 from .excess_heat import excess_cold_factor as _excess_cold_factor
 from .excess_heat import excess_heat_factor as _excess_heat_factor
 from .helpers import (
@@ -102,6 +103,7 @@ def calculate_saturation_vapour_pressure(t2_k: ArrayLike) -> np.ndarray:
     https://www.decatur.de/javascript/dew/resources/its90formulas.pdf
     """
 
+    t2_k = _as_operand(t2_k)
     g = [
         -2.8365744e3,
         -6.028076559e3,
@@ -139,6 +141,8 @@ def calculate_saturation_vapour_pressure_multiphase(
     https://doi.org/10.21957/4whwo8jw0
     https://metview.readthedocs.io/en/latest/api/functions/saturation_vapour_pressure.html
     """
+    t2_k = _as_operand(t2_k)
+    phase = _as_operand(phase)
     T0 = 273.16  # triple point of water 273.16 K (0.01 °C) at 611.73 Pa
     # float dtype so integer-typed temperature input is not truncated on assignment
     es = np.zeros_like(t2_k, dtype=float)
@@ -162,6 +166,7 @@ def calculate_nonsaturation_vapour_pressure(
     http://www.bom.gov.au/info/thermal_stress/#approximation
     """
 
+    rh = _as_operand(rh)
     t2_c = kelvin_to_celsius(t2_k)
     ens = rh / 100 * 6.105 * np.exp(17.27 * t2_c / (237.7 + t2_c))
 
@@ -177,6 +182,8 @@ def scale_windspeed(va: ArrayLike, h: ArrayLike) -> np.ndarray:
     Reference: Bröde et al. (2012)
     https://doi.org/10.1007/s00484-011-0454-1
     """
+    va = _as_operand(va)
+    h = _as_operand(h)
     # log-law scaling factor 1 / log10(z_ref / z0), with the 10 m reference
     # height and a 0.01 m roughness length (evaluates to 1/3).
     c = 1 / np.log10(10 / 0.01)
@@ -203,6 +210,7 @@ def approximate_dsrp(
         :param threshold: (float) minimum cossza for which fdir is divided (default 0.1)
         returns direct radiation from the Sun [W m-2]
     """
+    cossza = _as_operand(cossza)
     # filter statement for solar zenith angle to avoid division by zero.
     csza_filter1 = np.where((cossza > threshold))
     # float copy so integer-typed fdir input is not truncated on assignment below
@@ -222,6 +230,7 @@ def calculate_dew_point_from_relative_humidity(
     Reference: Alduchov and Eskridge (1996)
     https://doi.org/10.1175/1520-0450(1996)035<0601:IMFAOS>2.0.CO;2
     """
+    rh = _as_operand(rh)
     t2_c = kelvin_to_celsius(t2_k)
     td_c = (
         243.04
@@ -256,6 +265,13 @@ def calculate_mean_radiant_temperature(
     https://link.springer.com/article/10.1007/s00484-020-01900-5
     """
 
+    ssrd = _as_operand(ssrd)
+    ssr = _as_operand(ssr)
+    dsrp = _as_operand(dsrp)
+    strd = _as_operand(strd)
+    fdir = _as_operand(fdir)
+    strr = _as_operand(strr)
+    cossza = _as_operand(cossza)
     dsw = ssrd - fdir
     rsw = ssrd - ssr
     lur = strd - strr
@@ -294,6 +310,9 @@ def calculate_utci_polynomial(
     Reference: Brode et al. (2012)
     https://doi.org/10.1007/s00484-011-0454-1
     """
+    t2m = _as_operand(t2m)
+    va = _as_operand(va)
+    wvp = _as_operand(wvp)
     e_mrt = np.subtract(mrt, t2m)
 
     t2m2 = t2m * t2m
@@ -584,7 +603,7 @@ def calculate_utci(
         vapour = calculate_saturation_vapour_pressure(t2_k) * rh_pc / 100.0
     else:
         raise ValueError("Missing input ehPa or td_k")
-    wvp = vapour / 10.0  # water vapour pressure in kPa
+    wvp = _as_operand(vapour) / 10.0  # water vapour pressure in kPa
 
     t2_c = kelvin_to_celsius(t2_k)  # polynomial approx. is in Celsius
     mrt_c = kelvin_to_celsius(mrt)  # polynomial approx. is in Celsius
@@ -632,6 +651,7 @@ def calculate_wbt(t2_k: ArrayLike, rh: ArrayLike) -> np.ndarray:
     Reference: Stull (2011)
     https://doi.org/10.1175/JAMC-D-11-0143.1
     """
+    rh = _as_operand(rh)
     t2_c = kelvin_to_celsius(t2_k)
     tw = (
         t2_c * np.arctan(0.151977 * np.sqrt(rh + 8.313659))
@@ -664,6 +684,8 @@ def calculate_bgt(t2_k: ArrayLike, mrt: ArrayLike, va: ArrayLike) -> np.ndarray:
     Reference: Guo et al. 2018
     https://doi.org/10.1016/j.enbuild.2018.08.029
     """
+    t2_k = _as_operand(t2_k)
+    mrt = _as_operand(mrt)
     v = scale_windspeed(
         va, 1.1
     )  # formula requires wind speed at 1.1m (i.e., at the level of the globe)
@@ -878,6 +900,8 @@ def calculate_mrt_from_bgt(
     Reference: Brimicombe et al. (2023)
     https://doi.org/10.1029/2022GH000701
     """
+    t2_k = _as_operand(t2_k)
+    bgt_k = _as_operand(bgt_k)
     v = scale_windspeed(
         va, 1.1
     )  # formula requires wind speed at 1.1m (i.e., at the level of the globe)
@@ -902,6 +926,8 @@ def calculate_humidex(t2_k: ArrayLike, td_k: ArrayLike) -> np.ndarray:
     Reference: Environment Canada
     https://climate.weather.gc.ca/glossary_e.html#humidex
     """
+    t2_k = _as_operand(t2_k)
+    td_k = _as_operand(td_k)
     vp = 6.11 * np.exp(5417.7530 * ((1 / 273.15) - (1 / td_k)))  # vapour pressure [hPa]
     h = 0.5555 * (vp - 10.0)
     humidex = t2_k + h
@@ -933,6 +959,7 @@ def calculate_discomfort_index(t2_k: ArrayLike, rh: ArrayLike) -> np.ndarray:
     formulation): Epstein and Moran (2006)
     https://doi.org/10.2486/indhealth.44.388
     """
+    rh = _as_operand(rh)
     t2_c = kelvin_to_celsius(t2_k)
     di = t2_c - 0.55 * (1.0 - 0.01 * rh) * (t2_c - 14.5)
     di_k = celsius_to_kelvin(di)
@@ -967,6 +994,7 @@ def calculate_summer_simmer_index(t2_k: ArrayLike, rh: ArrayLike) -> np.ndarray:
     NOT the author's later tabulated "New Summer Simmer Index", which is a
     different relationship and is not implemented here.
     """
+    rh = _as_operand(rh)
     t2_f = kelvin_to_fahrenheit(t2_k)
     thi_f = t2_f - (0.55 - 0.0055 * rh) * (t2_f - 58.0)
     ssi_f = 1.98 * thi_f - 56.83
@@ -991,6 +1019,7 @@ def calculate_normal_effective_temperature(
     Reference: Li and Chan (2006)
     https://doi.org/10.1017/S1350482700001602
     """
+    rh = _as_operand(rh)
     t2_c = kelvin_to_celsius(t2_k)
     v = scale_windspeed(va, 1.2)  # formula requires wind speed at 1.2m
     ditermeq = 1 / (1.76 + 1.4 * v**0.75)
@@ -1061,6 +1090,7 @@ def calculate_apparent_temperature(
     https://doi.org/10.1175/1520-0450(1984)023%3C1674:AUSOAT%3E2.0.CO;2
     See also: http://www.bom.gov.au/info/thermal_stress/#atapproximation
     """
+    va = _as_operand(va)
     t2_c = kelvin_to_celsius(t2_k)
     e = calculate_nonsaturation_vapour_pressure(t2_k, rh)
     at = t2_c + 0.33 * e - 0.7 * va - 4
@@ -1101,6 +1131,8 @@ def calculate_apparent_temperature_radiation(
     https://doi.org/10.1071/es94001
     See also: http://www.bom.gov.au/info/thermal_stress/#atapproximation
     """
+    va = _as_operand(va)
+    q = _as_operand(q)
     t2_c = kelvin_to_celsius(t2_k)
     e = calculate_nonsaturation_vapour_pressure(t2_k, rh)
     at = t2_c + 0.348 * e - 0.70 * va + 0.70 * q / (va + 10) - 4.25
@@ -1121,6 +1153,7 @@ def calculate_wind_chill(t2_k: ArrayLike, va: ArrayLike) -> np.ndarray:
     https://doi.org/10.1007/s00484-011-0453-2
     See also: https://web.archive.org/web/20130627223738/http://climate.weatheroffice.gc.ca/prods_servs/normals_documentation_e.html  # noqa
     """
+    va = _as_operand(va)
     t2_c = kelvin_to_celsius(t2_k)
     v = va * 3.6  # convert to kilometers per hour
     windchill = 13.12 + 0.6215 * t2_c - 11.37 * v**0.16 + 0.3965 * t2_c * v**0.16
@@ -1144,6 +1177,7 @@ def calculate_heat_index_simplified(t2_k: ArrayLike, rh: ArrayLike) -> np.ndarra
     https://doi.org/10.1007/s00484-011-0453-2
     """
 
+    rh = _as_operand(rh)
     t2_c = kelvin_to_celsius(t2_k)
 
     hiarray = [

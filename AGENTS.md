@@ -112,7 +112,7 @@ is the single entry point — run `make help` to list every target. The full gat
 before marking work done is:
 
 ```bash
-make all          # = make check test lint  (the gate; run before committing)
+make all          # = make check test lint type-check  (the gate; run before committing)
 ```
 
 Useful focused targets (run `make help` for the complete list):
