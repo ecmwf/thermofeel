@@ -7,7 +7,7 @@ response as the actual conditions.
 
 More information:
 
-- Jendritzky, G., de Dear, R. & Havenith, G. UTCI—Why another thermal index?.
+- Jendritzky, G., de Dear, R. & Havenith, G. UTCI—Why another thermal index?
   Int J Biometeorol 56, 421–428 (2012).
   <https://doi.org/10.1007/s00484-011-0513-7> (the concept)
 - Bröde, P., Fiala, D., Błażejczyk, K. et al. Deriving the operational procedure
@@ -19,7 +19,7 @@ More information:
 
 You need 2 m air temperature and mean radiant temperature in Kelvin, 2 m dew
 point temperature in Kelvin or water vapour pressure in hPa, and 10 m wind speed
-in m/s. Please use with NumPy arrays.
+in m/s. Please use NumPy arrays.
 
 The UTCI is returned in Kelvin.
 

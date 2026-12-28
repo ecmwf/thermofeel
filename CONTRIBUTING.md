@@ -1,7 +1,7 @@
 # Contributing to *thermofeel*
 
 Please report [bug reports](https://github.com/ecmwf/thermofeel/issues)
-or [pull requests](https://github.com/ecmwf/thermofeel/issues) on
+or [pull requests](https://github.com/ecmwf/thermofeel/pulls) on
 [GitHub](https://github.com/ecmwf/thermofeel).
 
 We want your feedback, please e-mail: <user-services@ecmwf.int>
