@@ -51,6 +51,10 @@ examples = [
     "netcdf4",
     "requests",
     "meteostat",
+    "aiohttp",
+    "cartopy",
+    "matplotlib",
+    "zarr",
 ]
 # Optional backends for the authenticated online sources of
 # examples/compute-thermal-indices.py (ECMWF Polytope / MARS); install only if

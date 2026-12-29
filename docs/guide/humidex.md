@@ -31,4 +31,7 @@ The Humidex is described in terms of comfort:
 | 20 – 30 | Little discomfort |
 | 30 – 40 | Some discomfort |
 | 40 – 46 | Great discomfort, avoid exertion |
-| ≥ 54 | Dangerous, possible heat stroke |
+| ≥ 46 | Dangerous, possible heat stroke |
+
+Discomfort levels follow the Government of Canada scale, as reproduced by the
+[Canadian Centre for Occupational Health and Safety](https://www.ccohs.ca/oshanswers/phys_agents/humidex.html).
