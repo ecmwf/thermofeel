@@ -9,6 +9,8 @@
 import numpy as np
 from numpy.typing import ArrayLike
 
+from ._types import as_operand as _as_operand
+
 
 def daily_mean_temperature(t2_min: ArrayLike, t2_max: ArrayLike) -> np.ndarray:
     """
@@ -20,6 +22,8 @@ def daily_mean_temperature(t2_min: ArrayLike, t2_max: ArrayLike) -> np.ndarray:
     Reference: Nairn and Fawcett (2014)
     https://doi.org/10.3390/ijerph120100227
     """
+    t2_min = _as_operand(t2_min)
+    t2_max = _as_operand(t2_max)
     return 0.5 * (t2_min + t2_max)
 
 
@@ -35,6 +39,8 @@ def significance_index(dmt: ArrayLike, threshold: ArrayLike) -> np.ndarray:
     Reference: Nairn and Fawcett (2014), equation (1)
     https://doi.org/10.3390/ijerph120100227
     """
+    dmt = _as_operand(dmt)
+    threshold = _as_operand(threshold)
     return dmt - threshold
 
 
@@ -48,6 +54,8 @@ def acclimatisation_index(dmt: ArrayLike, threshold: ArrayLike) -> np.ndarray:
     Reference: Nairn and Fawcett (2014), equation (2)
     https://doi.org/10.3390/ijerph120100227
     """
+    dmt = _as_operand(dmt)
+    threshold = _as_operand(threshold)
     return dmt - threshold
 
 
@@ -65,6 +73,8 @@ def excess_heat_factor(
     Reference: Nairn and Fawcett (2014), equation (3)
     https://doi.org/10.3390/ijerph120100227
     """
+    ehi_sig = _as_operand(ehi_sig)
+    ehi_accl = _as_operand(ehi_accl)
     if clip:
         ehi_sig = np.maximum(0, ehi_sig)
     return ehi_sig * np.maximum(1.0, ehi_accl)
@@ -81,6 +91,8 @@ def heatwave_severity(exhf: ArrayLike, threshold: ArrayLike) -> np.ndarray:
     Reference: Nairn (2018), equation (4)
     https://doi.org/10.3390/ijerph15112494
     """
+    exhf = _as_operand(exhf)
+    threshold = _as_operand(threshold)
     return exhf / threshold
 
 
@@ -98,6 +110,8 @@ def excess_cold_factor(
     Reference: Nairn (2013), equation (7)
     https://www.cawcr.gov.au/technical-reports/CTR_060.pdf
     """
+    ehi_sig = _as_operand(ehi_sig)
+    ehi_accl = _as_operand(ehi_accl)
     if clip:
-        ehi_sig = np.minimum(0, ehi_sig)
+        ehi_sig = _as_operand(np.minimum(0, ehi_sig))
     return -ehi_sig * np.minimum(-1.0, ehi_accl)

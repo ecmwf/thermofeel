@@ -15,7 +15,7 @@
 # single replacement for flake8 + isort + black); its config lives in
 # pyproject.toml under [tool.ruff].
 
-.PHONY: help all check test lint fmt docs docs-serve version build release clean venv
+.PHONY: help all check test lint type-check fmt docs docs-serve version build release clean venv
 
 # ── Tooling ─────────────────────────────────────────────────────────────────
 
@@ -38,7 +38,7 @@ help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
 		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
 
-all: check test lint ## Run all checks, tests, and lints (the gate; run before committing)
+all: check test lint type-check ## Run all checks, tests, and lints (the gate; run before committing)
 
 # ── Environment ─────────────────────────────────────────────────────────────
 
@@ -61,6 +61,9 @@ test: venv ## Run the pytest suite with coverage (array + scalar tests)
 lint: ## Lint and check formatting with ruff (check-only)
 	$(RUFF) check $(PY_SRC)
 	$(RUFF) format --check --diff $(PY_SRC)
+
+type-check: venv ## Check static types with ty
+	$(UV) run --no-project --with ty==1.4.0 ty check --python $(VENV)
 
 fmt: ## Apply ruff lint fixes (incl. import sorting) and formatting in place
 	$(RUFF) check --fix $(PY_SRC)
