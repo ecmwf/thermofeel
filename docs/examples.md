@@ -34,7 +34,7 @@ point or on a full gridded field.
 ```python
 import numpy as np
 
-import thermofeel as thermofeel
+import thermofeel
 
 t2_k = np.array([298.15, 303.15, 308.15])  # 2 m air temperature [K]
 rh = np.array([60.0, 70.0, 40.0])  # relative humidity [%]

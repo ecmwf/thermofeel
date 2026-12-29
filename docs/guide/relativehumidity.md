@@ -1,7 +1,7 @@
 # Relative Humidity and Saturation Vapour Pressure
 
-There are two methods to compute relative humidity in *thermofeel* and these are
-used together in some index calculations, such as in the UTCI.
+*thermofeel* provides functions for saturation vapour pressure and relative
+humidity, which are used together in some index calculations, such as the UTCI.
 
 ## How to use
 

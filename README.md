@@ -101,7 +101,7 @@ for more details.
 
 The main repository is hosted on
 [GitHub](https://github.com/ecmwf/thermofeel). Testing, bug reports and
-contributions are highly welcomed and appreciated.
+contributions are highly welcome and appreciated.
 
 Please see the
 [Contributing](https://github.com/ecmwf/thermofeel/blob/main/CONTRIBUTING.md)

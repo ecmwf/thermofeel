@@ -22,13 +22,13 @@ clothing insulation (`clo`), and any external work (`wme`).
 
 ```python
 pmv = calculate_pmv(
-    2m_temperature,          # K
-    mean_radiant_temperature,  # K
-    relative_air_velocity,   # m/s, at the body (see note below)
-    rh=relative_humidity,    # %  (or vapour_pressure_hpa=...)
-    met=1.2,                 # met (ISO 8996 sedentary/office activity)
-    clo=0.5,                 # clo (light indoor clothing)
-    wme=0.0,                 # met (external work)
+    2m_temperature,             # K
+    mean_radiant_temperature,   # K
+    relative_air_velocity,      # m/s, at the body (see note below)
+    rh=relative_humidity,       # %  (or vapour_pressure_hpa=...)
+    met=1.2,                    # met (ISO 8996 sedentary/office activity)
+    clo=0.5,                    # clo (light indoor clothing)
+    wme=0.0,                    # met (external work)
 )
 
 calculate_ppd(pmv)
